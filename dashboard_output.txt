@@ -1,0 +1,347 @@
+{
+  "ok": true,
+  "mode": "BOTH",
+  "task_count": 5,
+  "tasks": [
+    {
+      "name": "Entertainment",
+      "arrival": 0,
+      "burst": 5,
+      "priority": 5,
+      "deadline": 20,
+      "critical": false
+    },
+    {
+      "name": "Navigation",
+      "arrival": 1,
+      "burst": 4,
+      "priority": 4,
+      "deadline": 20,
+      "critical": false
+    },
+    {
+      "name": "Lane_Detection",
+      "arrival": 2,
+      "burst": 3,
+      "priority": 3,
+      "deadline": 12,
+      "critical": false
+    },
+    {
+      "name": "Obstacle_Detection",
+      "arrival": 3,
+      "burst": 2,
+      "priority": 2,
+      "deadline": 6,
+      "critical": true
+    },
+    {
+      "name": "Emergency_Braking",
+      "arrival": 4,
+      "burst": 1,
+      "priority": 1,
+      "deadline": 3,
+      "critical": true
+    }
+  ],
+  "FCFS": {
+    "label": "FCFS (Non-preemptive)",
+    "timeline": [
+      {
+        "start": 0,
+        "end": 5,
+        "task": 0,
+        "name": "Entertainment",
+        "preempted": false,
+        "preempted_by": ""
+      },
+      {
+        "start": 5,
+        "end": 9,
+        "task": 1,
+        "name": "Navigation",
+        "preempted": false,
+        "preempted_by": ""
+      },
+      {
+        "start": 9,
+        "end": 12,
+        "task": 2,
+        "name": "Lane_Detection",
+        "preempted": false,
+        "preempted_by": ""
+      },
+      {
+        "start": 12,
+        "end": 14,
+        "task": 3,
+        "name": "Obstacle_Detection",
+        "preempted": false,
+        "preempted_by": ""
+      },
+      {
+        "start": 14,
+        "end": 15,
+        "task": 4,
+        "name": "Emergency_Braking",
+        "preempted": false,
+        "preempted_by": ""
+      }
+    ],
+    "tasks": [
+      {
+        "name": "Entertainment",
+        "arrival": 0,
+        "burst": 5,
+        "priority": 5,
+        "deadline": 20,
+        "abs_deadline": 20,
+        "first_start": 0,
+        "completion": 5,
+        "response": 0,
+        "waiting": 0,
+        "turnaround": 5,
+        "critical": false,
+        "status": "MET"
+      },
+      {
+        "name": "Navigation",
+        "arrival": 1,
+        "burst": 4,
+        "priority": 4,
+        "deadline": 20,
+        "abs_deadline": 21,
+        "first_start": 5,
+        "completion": 9,
+        "response": 4,
+        "waiting": 4,
+        "turnaround": 8,
+        "critical": false,
+        "status": "MET"
+      },
+      {
+        "name": "Lane_Detection",
+        "arrival": 2,
+        "burst": 3,
+        "priority": 3,
+        "deadline": 12,
+        "abs_deadline": 14,
+        "first_start": 9,
+        "completion": 12,
+        "response": 7,
+        "waiting": 7,
+        "turnaround": 10,
+        "critical": false,
+        "status": "MET"
+      },
+      {
+        "name": "Obstacle_Detection",
+        "arrival": 3,
+        "burst": 2,
+        "priority": 2,
+        "deadline": 6,
+        "abs_deadline": 9,
+        "first_start": 12,
+        "completion": 14,
+        "response": 9,
+        "waiting": 9,
+        "turnaround": 11,
+        "critical": true,
+        "status": "MISSED"
+      },
+      {
+        "name": "Emergency_Braking",
+        "arrival": 4,
+        "burst": 1,
+        "priority": 1,
+        "deadline": 3,
+        "abs_deadline": 7,
+        "first_start": 14,
+        "completion": 15,
+        "response": 10,
+        "waiting": 10,
+        "turnaround": 11,
+        "critical": true,
+        "status": "MISSED"
+      }
+    ],
+    "summary": {
+      "avg_response": 6.0,
+      "avg_waiting": 6.0,
+      "avg_turnaround": 9.0,
+      "missed": 2,
+      "met": 3,
+      "total": 5,
+      "completion_time": 15,
+      "idle_time": 0,
+      "segments": 5,
+      "preemptions": 0
+    }
+  },
+  "PRIORITY": {
+    "label": "Preemptive Priority",
+    "timeline": [
+      {
+        "start": 0,
+        "end": 1,
+        "task": 0,
+        "name": "Entertainment",
+        "preempted": true,
+        "preempted_by": "Navigation"
+      },
+      {
+        "start": 1,
+        "end": 2,
+        "task": 1,
+        "name": "Navigation",
+        "preempted": true,
+        "preempted_by": "Lane_Detection"
+      },
+      {
+        "start": 2,
+        "end": 3,
+        "task": 2,
+        "name": "Lane_Detection",
+        "preempted": true,
+        "preempted_by": "Obstacle_Detection"
+      },
+      {
+        "start": 3,
+        "end": 4,
+        "task": 3,
+        "name": "Obstacle_Detection",
+        "preempted": true,
+        "preempted_by": "Emergency_Braking"
+      },
+      {
+        "start": 4,
+        "end": 5,
+        "task": 4,
+        "name": "Emergency_Braking",
+        "preempted": false,
+        "preempted_by": ""
+      },
+      {
+        "start": 5,
+        "end": 6,
+        "task": 3,
+        "name": "Obstacle_Detection",
+        "preempted": false,
+        "preempted_by": ""
+      },
+      {
+        "start": 6,
+        "end": 8,
+        "task": 2,
+        "name": "Lane_Detection",
+        "preempted": false,
+        "preempted_by": ""
+      },
+      {
+        "start": 8,
+        "end": 11,
+        "task": 1,
+        "name": "Navigation",
+        "preempted": false,
+        "preempted_by": ""
+      },
+      {
+        "start": 11,
+        "end": 15,
+        "task": 0,
+        "name": "Entertainment",
+        "preempted": false,
+        "preempted_by": ""
+      }
+    ],
+    "tasks": [
+      {
+        "name": "Entertainment",
+        "arrival": 0,
+        "burst": 5,
+        "priority": 5,
+        "deadline": 20,
+        "abs_deadline": 20,
+        "first_start": 0,
+        "completion": 15,
+        "response": 0,
+        "waiting": 10,
+        "turnaround": 15,
+        "critical": false,
+        "status": "MET"
+      },
+      {
+        "name": "Navigation",
+        "arrival": 1,
+        "burst": 4,
+        "priority": 4,
+        "deadline": 20,
+        "abs_deadline": 21,
+        "first_start": 1,
+        "completion": 11,
+        "response": 0,
+        "waiting": 6,
+        "turnaround": 10,
+        "critical": false,
+        "status": "MET"
+      },
+      {
+        "name": "Lane_Detection",
+        "arrival": 2,
+        "burst": 3,
+        "priority": 3,
+        "deadline": 12,
+        "abs_deadline": 14,
+        "first_start": 2,
+        "completion": 8,
+        "response": 0,
+        "waiting": 3,
+        "turnaround": 6,
+        "critical": false,
+        "status": "MET"
+      },
+      {
+        "name": "Obstacle_Detection",
+        "arrival": 3,
+        "burst": 2,
+        "priority": 2,
+        "deadline": 6,
+        "abs_deadline": 9,
+        "first_start": 3,
+        "completion": 6,
+        "response": 0,
+        "waiting": 1,
+        "turnaround": 3,
+        "critical": true,
+        "status": "MET"
+      },
+      {
+        "name": "Emergency_Braking",
+        "arrival": 4,
+        "burst": 1,
+        "priority": 1,
+        "deadline": 3,
+        "abs_deadline": 7,
+        "first_start": 4,
+        "completion": 5,
+        "response": 0,
+        "waiting": 0,
+        "turnaround": 1,
+        "critical": true,
+        "status": "MET"
+      }
+    ],
+    "summary": {
+      "avg_response": 0.0,
+      "avg_waiting": 4.0,
+      "avg_turnaround": 7.0,
+      "missed": 0,
+      "met": 5,
+      "total": 5,
+      "completion_time": 15,
+      "idle_time": 0,
+      "segments": 9,
+      "preemptions": 4
+    }
+  }
+}
